@@ -1,50 +1,33 @@
-# Chromatic Shift 🎮
+# Cosmic Explorer
 
-A browser-based color-matching platformer game!
-
-## How to Play
-
-1. Open `index.html` in any modern web browser
-2. Use arrow keys or WASD to move
-3. Press SPACE to jump
-4. Press 1, 2, or 3 to shift your color (Red, Green, Blue)
-5. Only matching colored platforms are solid - stand on them!
-6. You have 3 color shifts - use them wisely!
+A 3D interactive particle galaxy you can manipulate with your mouse.
 
 ## Features
 
-- 🎨 **Color Matching Mechanic**: Only matching colored platforms are solid
-- ✨ **Particle Effects**: Cool visual feedback when jumping and shifting colors
-- 📈 **Procedural Generation**: Endless platforms that get harder as you progress
-- 🌟 **Glowing Visuals**: Neon-style graphics with glow effects
-- 🎯 **Simple Controls**: Easy to learn, hard to master
-- 📱 **Mobile Support**: Touch controls for playing on phones
-- 🐦 **Tweet Your Score**: Share your score directly on Twitter
-- 🏆 **High Score System**: Tracks your best score using localStorage
-- 🐦 **Tweet Integration**: Share your score directly on Twitter
+- **15,000 particles** forming a spiral galaxy with 4 arms
+- **Mouse gravity** — particles follow your cursor
+- **Click to create supernovae** — explosive particle bursts
+- **Scroll to zoom** in and out of the galaxy
+- **Spacebar** to toggle rotation
+- **Nebula clouds** and **twinkling starfield** background
+- **Custom GLSL shaders** for glow effects
+- **Additive blending** for realistic light mixing
 
-## The Catch
+## Live Demo
 
-You start with only 3 color shifts! You need to plan your jumps and shifts carefully to reach higher platforms. Run out of shifts and you're stuck!
+**https://snowumbra404.github.io/chromatic-shift/**
 
-## Mobile Controls
+## How to Run
 
-- **Tap**: Jump
-- **Swipe**: Move left/right
-- **Color Buttons**: Tap the colored buttons at the bottom to shift colors
+Just open `index.html` in any modern browser. No server needed.
 
-## Technical Details
+## Tech
 
-- Pure HTML5 Canvas + JavaScript
-- No external dependencies
-- Runs in any modern browser
-- 60fps smooth gameplay
-- Responsive design
+- Three.js (via CDN)
+- Custom GLSL vertex/fragment shaders
+- WebGL with additive blending
+- Zero build step
 
-## Share on Twitter
+## Share
 
-Click the "Tweet Score" button after game over to share your score directly on Twitter!
-
----
-
-Made with ❤️ for Twitter reach
+Record a screen capture and tweet it — the visuals speak for themselves.

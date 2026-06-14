@@ -3,52 +3,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chromatic Shift</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Cosmic Explorer</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #000; overflow: hidden; font-family: 'Segoe UI', system-ui, sans-serif; }
+        canvas { display: block; }
+        #ui {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            pointer-events: none;
+            z-index: 10;
+        }
+        #title {
+            color: #fff;
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+        #title span { color: #7b68ee; }
+        #controls {
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+        #controls strong { color: #7b68ee; }
+        #center-info {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 13px;
+            letter-spacing: 2px;
+            pointer-events: none;
+            z-index: 10;
+        }
+        #stats {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            text-align: right;
+            color: rgba(255,255,255,0.4);
+            font-size: 11px;
+            font-family: monospace;
+            pointer-events: none;
+            z-index: 10;
+        }
+    </style>
 </head>
 <body>
-    <div id="game-container">
-        <div id="ui">
-            <div id="score">Score: 0</div>
-            <div id="shifts">Shifts: 3</div>
-            <div id="high-score">High Score: 0</div>
-            <div id="instructions">
-                <p>Arrow keys: Move | Space: Jump | 1/2/3: Shift Color</p>
-                <p>Match your color to platforms to stand on them!</p>
-            </div>
-        </div>
-        <div id="color-buttons">
-            <button class="color-btn" data-color="red" style="background-color: #ff4757;">1</button>
-            <button class="color-btn" data-color="green" style="background-color: #2ed573;">2</button>
-            <button class="color-btn" data-color="blue" style="background-color: #1e90ff;">3</button>
-        </div>
-        <canvas id="gameCanvas"></canvas>
-        <div id="start-screen">
-            <h1>Chromatic Shift</h1>
-            <p>Shift colors to navigate through the monochrome world!</p>
-            <p>Only matching colored platforms are solid!</p>
-            <div id="color-preview">
-                <div class="color-circle" style="background-color: #ff4757;"></div>
-                <div class="color-circle" style="background-color: #2ed573;"></div>
-                <div class="color-circle" style="background-color: #1e90ff;"></div>
-            </div>
-            <div id="controls-info">
-                <p><strong>Desktop:</strong> Arrow keys to move, Space to jump, 1/2/3 to shift colors</p>
-                <p><strong>Mobile:</strong> Tap to jump, swipe to move, tap color buttons to shift</p>
-            </div>
-            <p id="start-high-score">High Score: 0</p>
-            <button id="start">Start Game</button>
-        </div>
-        <div id="game-over" style="display: none;">
-            <h2>Game Over!</h2>
-            <p>Final Score: <span id="final-score">0</span></p>
-            <p>High Score: <span id="final-high-score">0</span></p>
-            <div id="game-over-buttons">
-                <button id="restart">Play Again</button>
-                <button id="tweet">Tweet Score</button>
-            </div>
+    <div id="ui">
+        <div id="title">Cosmic <span>Explorer</span></div>
+        <div id="controls">
+            <strong>Move</strong> mouse to shift gravity<br>
+            <strong>Click</strong> to create supernova<br>
+            <strong>Scroll</strong> to zoom in/out<br>
+            <strong>Space</strong> to toggle rotation
         </div>
     </div>
-    <script src="game.js"></script>
+    <div id="center-info">INTERACT WITH THE UNIVERSE</div>
+    <div id="stats">
+        <div id="particle-count">Particles: 0</div>
+        <div id="fps">FPS: 0</div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
