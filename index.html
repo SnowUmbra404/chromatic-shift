@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chromatic Shift</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="ui">
+            <div id="score">Score: 0</div>
+            <div id="shifts">Shifts: 3</div>
+            <div id="high-score">High Score: 0</div>
+            <div id="instructions">
+                <p>Arrow keys: Move | Space: Jump | 1/2/3: Shift Color</p>
+                <p>Match your color to platforms to stand on them!</p>
+            </div>
+        </div>
+        <div id="color-buttons">
+            <button class="color-btn" data-color="red" style="background-color: #ff4757;">1</button>
+            <button class="color-btn" data-color="green" style="background-color: #2ed573;">2</button>
+            <button class="color-btn" data-color="blue" style="background-color: #1e90ff;">3</button>
+        </div>
+        <canvas id="gameCanvas"></canvas>
+        <div id="start-screen">
+            <h1>Chromatic Shift</h1>
+            <p>Shift colors to navigate through the monochrome world!</p>
+            <p>Only matching colored platforms are solid!</p>
+            <div id="color-preview">
+                <div class="color-circle" style="background-color: #ff4757;"></div>
+                <div class="color-circle" style="background-color: #2ed573;"></div>
+                <div class="color-circle" style="background-color: #1e90ff;"></div>
+            </div>
+            <div id="controls-info">
+                <p><strong>Desktop:</strong> Arrow keys to move, Space to jump, 1/2/3 to shift colors</p>
+                <p><strong>Mobile:</strong> Tap to jump, swipe to move, tap color buttons to shift</p>
+            </div>
+            <p id="start-high-score">High Score: 0</p>
+            <button id="start">Start Game</button>
+        </div>
+        <div id="game-over" style="display: none;">
+            <h2>Game Over!</h2>
+            <p>Final Score: <span id="final-score">0</span></p>
+            <p>High Score: <span id="final-high-score">0</span></p>
+            <div id="game-over-buttons">
+                <button id="restart">Play Again</button>
+                <button id="tweet">Tweet Score</button>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
